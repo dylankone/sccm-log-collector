@@ -1,0 +1,4 @@
+*.log
+CollectedLogs/
+backup/
+.DS_Store
