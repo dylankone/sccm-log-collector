@@ -8,7 +8,7 @@ A lightweight **PowerShell + Batch** toolkit that turns a bootable Windows PE / 
 
 - **`Build-LogCollectorUSB.ps1`** (`Run-Builder.cmd`): Builds/configures a WinPE log-collector USB (`winpeshl.ini` / `Collect-SCCMLogs.cmd`).
 - **`Convert-CurrentUSB-To-Collector.ps1`** (`Run-Convert-Kingston.cmd`): Safely converts an existing SCCM boot USB into a log collector (automatically backing up the original `boot.wim` to `.\backup\boot.wim.sccm_bak` first).
-- **`Collect-SCCMLogs.cmd`**: Runs inside WinPE (`X:\Windows\System32\Collect-SCCMLogs.cmd`) to collect logs from `X:` (WinPE) and all detected Windows drives into `CollectedLogs\<SERIAL>_<DATE>_<TIME>\`:
+- **`Collect-SCCMLogs.cmd`**: Runs inside WinPE (`X:\Windows\System32\Collect-SCCMLogs.cmd`) to collect logs from `X:` (WinPE) and all detected Windows drives into `CollectedLogs\<HOSTNAME>_<SERIAL>_<DATE>_<TIME>\` (reads `OSDComputerName` or the offline `SYSTEM` registry hive, falling back to `<SERIAL>_<DATE>_<TIME>` if unavailable):
   - `X:\Windows\Temp\SMSTSLog` & `X:\_SMSTaskSequence\Logs`
   - `<Drive>:\_SMSTaskSequence\Logs`
   - `<Drive>:\Windows\CCM\Logs`, `System32\CCM\Logs`, `SysWOW64\CCM\Logs`

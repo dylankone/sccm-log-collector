@@ -26,7 +26,28 @@ if not defined USB (
     exit /b 1
 )
 
-:: 2. Build a unique folder name (BIOS Serial + Date/Time)
+:: 2. Build a unique folder name (Offline Computer Name + BIOS Serial + Date/Time)
+set "COMPNAME="
+if defined OSDComputerName set "COMPNAME=%OSDComputerName%"
+if not defined COMPNAME (
+    for %%D in (C D E F G H I J K L M N O P Q R S T U V W Y Z) do (
+        if not defined COMPNAME if /i not "%%D:"=="%USB%" if exist "%%D:\Windows\System32\config\SYSTEM" (
+            reg load HKLM\OFFSYS "%%D:\Windows\System32\config\SYSTEM" >nul 2>&1
+            if !errorlevel!==0 (
+                for /f "tokens=2*" %%A in ('reg query "HKLM\OFFSYS\ControlSet001\Control\ComputerName\ComputerName" /v ComputerName 2^>nul ^| find /i "ComputerName"') do (
+                    if not "%%B"=="" set "COMPNAME=%%B"
+                )
+                reg unload HKLM\OFFSYS >nul 2>&1
+            )
+        )
+    )
+)
+if defined COMPNAME (
+    set "COMPNAME=!COMPNAME: =_!"
+    set "COMPNAME=!COMPNAME:/=-!"
+    set "COMPNAME=!COMPNAME:\=-!"
+)
+
 set "SERIAL=UNKNOWN"
 where wmic >nul 2>&1
 if !errorlevel!==0 (
@@ -53,16 +74,22 @@ set "DT_TIME=%TIME: =0%"
 set "DT_TIME=%DT_TIME::=%"
 set "DT_TIME=%DT_TIME:.=_%"
 
-set "OUT=%USB%\CollectedLogs\%SERIAL%_%DT_DATE%_%DT_TIME%"
+if defined COMPNAME (
+    set "OUT=%USB%\CollectedLogs\%COMPNAME%_%SERIAL%_%DT_DATE%_%DT_TIME%"
+) else (
+    set "OUT=%USB%\CollectedLogs\%SERIAL%_%DT_DATE%_%DT_TIME%"
+)
 mkdir "%OUT%" >nul 2>&1
 set "REPORT=%OUT%\_CollectionReport.txt"
 
 echo Collector USB: %USB%
+if defined COMPNAME echo Computer Name: %COMPNAME%
 echo Serial Number: %SERIAL%
 echo Output Folder: %OUT%
 echo.
 
 echo Collection Date: %DATE% %TIME% > "%REPORT%"
+if defined COMPNAME echo Computer Name:   %COMPNAME% >> "%REPORT%"
 echo Serial Number:   %SERIAL% >> "%REPORT%"
 echo Output Folder:   %OUT% >> "%REPORT%"
 echo. >> "%REPORT%"
