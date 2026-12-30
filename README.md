@@ -13,7 +13,7 @@ A lightweight **PowerShell + Batch** toolkit that turns a bootable Windows PE / 
   - `<Drive>:\_SMSTaskSequence\Logs`
   - `<Drive>:\Windows\CCM\Logs`, `System32\CCM\Logs`, `SysWOW64\CCM\Logs`
   - `<Drive>:\Windows\Temp\SMSTSLog`
-  - `<Drive>:\Windows\Panther`, `Windows\Logs\DISM`, `Windows\Logs\CBS`, `Windows\Inf\setupapi.dev.log`
+  - `<Drive>:\Windows\Panther`, `Windows\Logs\DISM`, `Windows\Logs\CBS`, `Windows\Debug` (including `NetSetup.LOG`), `Windows\Inf\setupapi.dev.log`
 
 ---
 

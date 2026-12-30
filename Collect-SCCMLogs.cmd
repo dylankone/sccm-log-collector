@@ -97,6 +97,7 @@ for %%D in (C D E F G H I J K L M N O P Q R S T U V W Y Z) do (
         call :CheckAndCopy "%%D:\Windows\Panther"              "%OUT%\%%D_Windows_Panther"
         call :CheckAndCopy "%%D:\Windows\Logs\DISM"            "%OUT%\%%D_Windows_Logs_DISM"
         call :CheckAndCopy "%%D:\Windows\Logs\CBS"             "%OUT%\%%D_Windows_Logs_CBS"
+        call :CheckAndCopy "%%D:\Windows\Debug"                "%OUT%\%%D_Windows_Debug"
         call :CheckFile    "%%D:\Windows\Inf\setupapi.dev.log" "%OUT%\%%D_Windows_Inf"
         call :CheckFile    "%%D:\smsts.log"                    "%OUT%\%%D_Root"
     )
